@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Universal Link Test — paulindevpy</title></head>
+<body style="font-family:sans-serif;padding:40px">
+  <h1>Universal Link test matrix (paulindevpy)</h1>
+  <p>Open on iPhone. Record what the Nubank app does for each. Non-malicious research.</p>
+  <script>
+    var base = "https://nu.com.co";
+    var tests = [
+      "/payment/poc-paulindevpy",
+      "/payment/poc-paulindevpy?amount=1&to=test",
+      "/payment/../",
+      "/account-linking/poc-paulindevpy",
+      "/account-linking/poc-paulindevpy?code=test&state=poc",
+      "/open-banking/account-linking/poc?code=test",
+      "/verificacao-de-email/poc-paulindevpy",
+      "/verify-email/poc?token=test",
+      "/sim/poc-paulindevpy"
+    ];
+    tests.forEach(function(t, i){
+      var a = document.createElement('a');
+      a.href = base + t;
+      a.style.cssText = 'display:block;margin:8px 0;padding:12px;border:1px solid #ccc;font-size:14px';
+      a.textContent = (i+1) + '. ' + t;
+      document.body.appendChild(a);
+    });
+  </script>
+</body></html>
